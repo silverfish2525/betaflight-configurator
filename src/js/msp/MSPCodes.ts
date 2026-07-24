@@ -207,6 +207,9 @@ const MSPCodes = {
     RATE_PROFILE_NAME: 4,
     BUILD_KEY: 5,
     BATTERY_PROFILE_NAME: 11,
-};
+} as const;
+
+export type MSPCodeName = keyof typeof MSPCodes;
+export type MSPCode = (typeof MSPCodes)[MSPCodeName];
 
 export default MSPCodes;
