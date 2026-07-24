@@ -16,7 +16,6 @@ export default [
             sourceType: "module",
             globals: {
                 ol: "readonly",
-                ConfigStorage: "readonly",
                 // globals for vite
                 __APP_PRODUCTNAME__: "readonly",
                 __APP_VERSION__: "readonly",
