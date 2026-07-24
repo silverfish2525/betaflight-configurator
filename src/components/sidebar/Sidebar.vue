@@ -75,7 +75,7 @@ import { switchTab } from "@/js/tab_switch.js";
 import GUI from "@/js/gui.js";
 import FCModule from "@/js/fc.js";
 import DarkTheme, { setDarkTheme } from "@/js/DarkTheme.js";
-import { get as getConfig, set as setConfig } from "@/js/ConfigStorage.js";
+import { get as getConfig, set as setConfig } from "@/js/ConfigStorage";
 import { applyExpertMode } from "@/js/utils/applyExpertMode.js";
 import { isExpertModeEnabled } from "@/js/utils/isExpertModeEnabled.js";
 import { EventBus } from "@/components/eventBus.js";

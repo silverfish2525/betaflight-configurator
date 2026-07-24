@@ -1,3 +1,5 @@
+import { reactive } from "vue";
+
 export const API_VERSION_1_39 = "1.39.0";
 export const API_VERSION_1_41 = "1.41.0";
 export const API_VERSION_1_44 = "1.44.0";
@@ -6,10 +8,28 @@ export const API_VERSION_1_46 = "1.46.0";
 export const API_VERSION_1_47 = "1.47.0";
 export const API_VERSION_1_48 = "1.48.0";
 
-import { reactive } from "vue";
-
-const CONFIGURATOR = reactive({
+/** Global configurator state bag. Mutated in place across the app. */
+export interface Configurator {
     // all versions are specified and compared using semantic versioning http://semver.org/
+    API_VERSION_ACCEPTED: string;
+    API_VERSION_MAX_SUPPORTED: string;
+    connectionValid: boolean;
+    connectionValidCliOnly: boolean;
+    virtualMode: boolean;
+    virtualApiVersion: string;
+    cliActive: boolean;
+    cliValid: boolean;
+    productName: string;
+    gitChangesetId: string;
+    version: string;
+    gitRevision: string;
+    latestVersion: string;
+    latestVersionReleaseUrl: string;
+    getDisplayVersion(): string;
+    isDevVersion(): boolean;
+}
+
+const CONFIGURATOR: Configurator = reactive({
     API_VERSION_ACCEPTED: API_VERSION_1_44,
     API_VERSION_MAX_SUPPORTED: API_VERSION_1_48,
 
@@ -26,7 +46,7 @@ const CONFIGURATOR = reactive({
     latestVersion: "0.0.1",
     latestVersionReleaseUrl: "https://github.com/betaflight/betaflight-configurator/releases",
 
-    getDisplayVersion: function () {
+    getDisplayVersion(): string {
         if (this.version.indexOf(this.gitRevision) === -1) {
             return `${this.version} (${this.gitRevision})`;
         } else {
@@ -34,7 +54,7 @@ const CONFIGURATOR = reactive({
         }
     },
 
-    isDevVersion: function () {
+    isDevVersion(): boolean {
         return this.version.includes("debug");
     },
 });

@@ -1,7 +1,7 @@
 import i18next from "i18next";
 import HttpBackend from "i18next-http-backend";
-import { gui_log } from "./gui_log.js";
-import { get as getConfig, set as setConfig } from "./ConfigStorage.js";
+import { gui_log } from "./gui_log";
+import { get as getConfig, set as setConfig } from "./ConfigStorage";
 
 const i18n = {};
 

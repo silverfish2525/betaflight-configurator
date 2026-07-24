@@ -1,8 +1,13 @@
 import { useLogStore } from "../stores/log";
 
-let cachedStore = null;
+/** Minimal contract gui_log needs from the log store (interface segregation). */
+interface LogStore {
+    add(message: string): void;
+}
 
-function getStore() {
+let cachedStore: LogStore | null = null;
+
+function getStore(): LogStore | null {
     if (cachedStore) {
         return cachedStore;
     }
@@ -15,7 +20,7 @@ function getStore() {
     return cachedStore;
 }
 
-export function gui_log(message) {
+export function gui_log(message: string): void {
     const store = getStore();
     store?.add(message);
 }

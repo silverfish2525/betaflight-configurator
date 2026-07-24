@@ -1,14 +1,15 @@
 /**
  * Gets one or more items from localStorage
- * @param {string | string[]} key string or array of strings
- * @returns {object}
+ * @param key string or array of strings
+ * @param defaultValue value to seed when the key is absent
+ * @returns merged object of stored key/value pairs
  */
-export function get(key, defaultValue = null) {
-    let result = {};
+export function get(key: string | string[], defaultValue: unknown = null): Record<string, any> {
+    let result: Record<string, any> = {};
     if (Array.isArray(key)) {
         key.forEach(function (element) {
             try {
-                result = { ...result, ...JSON.parse(localStorage.getItem(element)) };
+                result = { ...result, ...JSON.parse(localStorage.getItem(element) ?? "null") };
             } catch (e) {
                 console.error(e);
             }
@@ -27,7 +28,7 @@ export function get(key, defaultValue = null) {
     // if default value is set and key is not found in localStorage, set default value
     if (!Object.keys(result).length && defaultValue !== null) {
         console.log("setting default value for", key, defaultValue);
-        result[key] = defaultValue;
+        result[String(key)] = defaultValue;
     }
 
     return result;
@@ -35,11 +36,11 @@ export function get(key, defaultValue = null) {
 
 /**
  * Save dictionary of key/value pairs to localStorage
- * @param {object} input object which keys are strings and values are serializable objects
+ * @param input object whose keys are strings and values are serializable objects
  */
-export function set(input) {
+export function set(input: Record<string, unknown>): void {
     Object.keys(input).forEach(function (element) {
-        const tmpObj = {};
+        const tmpObj: Record<string, unknown> = {};
         tmpObj[element] = input[element];
         try {
             localStorage.setItem(element, JSON.stringify(tmpObj));
@@ -51,26 +52,15 @@ export function set(input) {
 
 /**
  * Remove item from localStorage
- * @param {string} item key to remove from storage
+ * @param item key to remove from storage
  */
-export function remove(item) {
+export function remove(item: string): void {
     localStorage.removeItem(item);
 }
 
 /**
  * Clear localStorage
  */
-export function clear() {
+export function clear(): void {
     localStorage.clear();
 }
-
-/**
- * @deprecated this is a temporary solution to allow the use of the ConfigStorage module in old way
- */
-const ConfigStorage = {
-    get,
-    set,
-    remove,
-    clear,
-};
-window.ConfigStorage = ConfigStorage;
